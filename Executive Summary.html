@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LICT Corporation – Executive Summary</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f3f4f6; color: #1f2937; font-size: 14px; }
+  .wrapper { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+  /* Header */
+  .header { background: #1e3a5f; color: #fff; padding: 24px; border-radius: 8px 8px 0 0; }
+  .header h1 { font-size: 22px; font-weight: bold; }
+  .header .sub { color: #93c5fd; margin-top: 4px; font-size: 14px; }
+  .header .meta { color: #7dd3fc; margin-top: 6px; font-size: 12px; }
+
+  /* Tab nav */
+  .tab-nav { background: #fff; border-bottom: 1px solid #e5e7eb; overflow-x: auto; white-space: nowrap; }
+  .tab-nav a { display: inline-block; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; color: #4b5563; border-bottom: 3px solid transparent; }
+  .tab-nav a:hover { color: #111827; background: #f9fafb; }
+  .tab-nav a.active { color: #2563eb; border-bottom-color: #2563eb; background: #eff6ff; }
+
+  /* Content */
+  .content { background: #fff; border-radius: 0 0 8px 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 16px; font-weight: bold; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 14px; }
+
+  /* Metric cards */
+  .metric-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .metric-card { background: #f9fafb; border-radius: 8px; padding: 14px; flex: 1 1 140px; min-width: 120px; }
+  .metric-card .label { font-size: 12px; color: #6b7280; }
+  .metric-card .value { font-size: 22px; font-weight: bold; color: #111827; margin-top: 2px; }
+  .metric-card .change-pos { font-size: 12px; color: #16a34a; }
+  .metric-card .change-neg { font-size: 12px; color: #dc2626; }
+  .metric-card .subtitle { font-size: 11px; color: #9ca3af; }
+
+  /* Stat boxes */
+  .stat-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat-box { background: #f3f4f6; border-radius: 6px; padding: 10px 14px; text-align: center; flex: 1 1 120px; }
+  .stat-box .val { font-size: 16px; font-weight: bold; }
+  .stat-box .lbl { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f3f4f6; text-align: left; padding: 10px 12px; font-weight: 600; color: #374151; }
+  th.right, td.right { text-align: right; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f3f4f6; }
+  tr.highlight td { background: #eff6ff; font-weight: 600; }
+  tr.highlight-blue td { background: #dbeafe; font-weight: bold; }
+  .pos { color: #16a34a; font-weight: 600; }
+  .neg { color: #dc2626; font-weight: 600; }
+  .muted { color: #9ca3af; }
+
+  /* Progress bars */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .bar-label { width: 90px; font-size: 13px; }
+  .bar-track { flex: 1; background: #e5e7eb; height: 24px; border-radius: 4px; overflow: hidden; }
+  .bar-fill-blue { background: #2563eb; height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .bar-fill-gray { background: #9ca3af; height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .bar-fill-blue span, .bar-fill-gray span { color: #fff; font-size: 11px; font-weight: 600; }
+
+  /* Revenue mix bar */
+  .rev-bar { display: flex; height: 32px; border-radius: 6px; overflow: hidden; }
+  .rev-bar .non-reg { background: #2563eb; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 600; width: 56%; }
+  .rev-bar .reg { background: #60a5fa; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 600; width: 44%; }
+
+  /* Valuation cards */
+  .val-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .val-card { flex: 1 1 140px; border-radius: 8px; padding: 16px; text-align: center; color: #fff; min-width: 120px; }
+  .val-card .big { font-size: 28px; font-weight: bold; }
+  .val-card .small { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  .vc-1 { background: #1e3a5f; }
+  .vc-2 { background: #1d4ed8; }
+  .vc-3 { background: #2563eb; }
+  .vc-4 { background: #3b82f6; }
+
+  /* Green highlight box */
+  .box-green { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 16px; }
+  .box-green .title { font-weight: bold; color: #166534; }
+  .box-blue { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px; padding: 16px; }
+  .box-blue .title { font-weight: bold; color: #1e3a8a; }
+  .box-gray { background: #f9fafb; border-radius: 8px; padding: 14px; }
+
+  /* Two-col layout */
+  .two-col { display: flex; flex-wrap: wrap; gap: 14px; }
+  .two-col > div { flex: 1 1 220px; }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+  .check-pos { color: #16a34a; font-weight: bold; flex-shrink: 0; }
+  .check-neg { color: #dc2626; font-weight: bold; flex-shrink: 0; }
+
+  /* Network build boxes */
+  .net-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .net-box { flex: 1 1 150px; border-radius: 8px; padding: 16px; text-align: center; color: #fff; }
+  .nb-dark { background: #1e3a5f; }
+  .nb-green { background: #15803d; }
+  .nb-blue { background: #1d4ed8; }
+  .net-box .big { font-size: 24px; font-weight: bold; }
+  .net-box .small { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+  /* Catalyst grid */
+  .catalyst-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .catalyst-item { background: #f9fafb; border-radius: 6px; padding: 10px 14px; flex: 1 1 200px; display: flex; justify-content: space-between; align-items: center; }
+  .catalyst-item .ev { font-weight: 600; font-size: 13px; }
+  .catalyst-item .desc { font-size: 11px; color: #6b7280; }
+  .catalyst-item .date { font-weight: bold; color: #2563eb; font-size: 13px; }
+
+  /* Discount boxes */
+  .disc-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .disc-red { background: #fef2f2; border-radius: 8px; padding: 14px; flex: 1 1 200px; }
+  .disc-red .title { font-weight: bold; color: #991b1b; margin-bottom: 8px; }
+  .disc-red ul { list-style: none; }
+  .disc-red li { font-size: 13px; margin-bottom: 4px; }
+  .disc-grn { background: #f0fdf4; border-radius: 8px; padding: 14px; flex: 1 1 200px; }
+  .disc-grn .title { font-weight: bold; color: #166534; margin-bottom: 8px; }
+  .disc-grn ul { list-style: none; }
+  .disc-grn li { font-size: 13px; margin-bottom: 4px; }
+
+  /* ARPU comparison */
+  .arpu-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .arpu-item { flex: 1 1 100px; border-radius: 8px; padding: 10px; text-align: center; background: #f3f4f6; }
+  .arpu-item.highlight { background: #dbeafe; border: 2px solid #60a5fa; }
+  .arpu-item .arpu-val { font-size: 18px; font-weight: bold; }
+  .arpu-item .arpu-label { font-size: 11px; color: #4b5563; margin-top: 2px; }
+
+  /* Revenue mini cards */
+  .rev-cards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  .rev-card { background: #eff6ff; border-radius: 8px; padding: 14px; flex: 1 1 160px; }
+  .rev-card .lbl { font-size: 12px; color: #4b5563; }
+  .rev-card .val { font-size: 20px; font-weight: bold; color: #1d4ed8; margin-top: 2px; }
+  .rev-card .note { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+  /* Balance sheet box */
+  .bs-box { background: #f9fafb; border-radius: 6px; padding: 12px; margin-top: 12px; font-size: 13px; }
+
+  /* Forward val */
+  .fwd-val { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .fwd-val .left .sub { font-size: 12px; color: #4b5563; }
+  .fwd-val .left .calc { font-size: 22px; font-weight: bold; color: #15803d; }
+  .fwd-val .right { text-align: right; }
+  .fwd-val .right .sub { font-size: 12px; color: #4b5563; }
+  .fwd-val .right .val { font-size: 18px; font-weight: bold; color: #15803d; }
+  .fwd-val .right .note { font-size: 11px; color: #6b7280; }
+
+  /* E-ACAM box */
+  .eacam-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 16px; }
+  .eacam-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .eacam-body { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #86efac; }
+  .eacam-body > div { flex: 1 1 180px; }
+
+  /* Badge */
+  .badge-green { background: #dcfce7; color: #166534; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .badge-yellow { background: #fef9c3; color: #854d0e; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+
+  /* Acquisition rows */
+  .acq-row { background: #f9fafb; border-radius: 8px; padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+  /* Footer */
+  .footer { text-align: center; font-size: 11px; color: #6b7280; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>LICT Corporation</h1>
+    <p class="sub">Delivering Broadband Communication Services to Rural America</p>
+    <p class="meta">OTC Pink: LICT &nbsp;|&nbsp; Data as of June 30, 2025</p>
+  </div>
+
+  <!-- Tab Nav -->
+  <div class="tab-nav">
+    <a href="#" class="active" onclick="showTab('overview',this);return false;">Overview</a>
+    <a href="#" onclick="showTab('financials',this);return false;">Financials</a>
+    <a href="#" onclick="showTab('valuation',this);return false;">Valuation</a>
+    <a href="#" onclick="showTab('subscribers',this);return false;">Subscribers</a>
+    <a href="#" onclick="showTab('capex',this);return false;">CapEx &amp; Grants</a>
+    <a href="#" onclick="showTab('peers',this);return false;">Peer Comparison</a>
+    <a href="#" onclick="showTab('thesis',this);return false;">Investment Thesis</a>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- ===== OVERVIEW ===== -->
+    <div id="tab-overview" class="tab-section active">
+
+      <div class="section">
+        <div class="section-title">Company Snapshot</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="label">TTM Revenue</div><div class="value">$136.0M</div><div class="change-pos">+8.3% YoY</div></div>
+          <div class="metric-card"><div class="label">TTM EBITDA</div><div class="value">$53.8M</div><div class="change-pos">+5.1% YoY</div></div>
+          <div class="metric-card"><div class="label">Total RGUs</div><div class="value">83,199</div><div class="change-pos">+1.1% YoY</div></div>
+          <div class="metric-card"><div class="label">EV/EBITDA</div><div class="value">5.3x</div><div class="subtitle">vs 7–8x peers</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Business Description</div>
+        <p style="color:#374151;line-height:1.6;">
+          LICT Corporation is an integrated broadband and communications company serving rural communities across seven states
+          (California, Iowa, Kansas, New Mexico, Oregon, Utah, Wisconsin). The company operates as both a Rural Local Exchange Carrier
+          (RLEC) and Competitive Local Exchange Carrier (CLEC), providing fiber, fixed wireless, DSL, voice, and video services.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Infrastructure Assets (June 30, 2025)</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">7,483 mi</div><div class="lbl">Fiber Cable</div></div>
+          <div class="stat-box"><div class="val">8,945 mi</div><div class="lbl">Copper Cable</div></div>
+          <div class="stat-box"><div class="val">847 mi</div><div class="lbl">Coax Cable</div></div>
+          <div class="stat-box"><div class="val">103</div><div class="lbl">Towers</div></div>
+          <div class="stat-box"><div class="val">301</div><div class="lbl">Spectrum Licenses</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Key Investment Highlights</div>
+        <ul class="checklist">
+          <li><span class="check-pos">✓</span><span>E-ACAM program provides $37.2M annually through 2038 (15-year visibility)</span></li>
+          <li><span class="check-pos">✓</span><span>$170M in government grants awarded for network buildout</span></li>
+          <li><span class="check-pos">✓</span><span>Management targets EBITDA growth from $55M to $80M by 2029</span></li>
+          <li><span class="check-pos">✓</span><span>Supreme Court affirmed USF constitutionality (June 2025)</span></li>
+          <li><span class="check-pos">✓</span><span>Tax reform provides ~$25M cumulative cash tax savings through 2028</span></li>
+          <li><span class="check-pos">✓</span><span>Active share repurchase program (4,159 shares / $75.5M since 2019)</span></li>
+        </ul>
+      </div>
+
+    </div><!-- /overview -->
+
+    <!-- ===== FINANCIALS ===== -->
+    <div id="tab-financials" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">TTM Performance (June 2025)</div>
+        <table>
+          <thead><tr><th>Metric</th><th class="right">TTM Jun 2025</th><th class="right">TTM Jun 2024</th><th class="right">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Revenue</td><td class="right">$136.0M</td><td class="right muted">$125.6M</td><td class="right pos">+8.3%</td></tr>
+            <tr><td>EBITDA from Operations</td><td class="right">$53.8M</td><td class="right muted">$51.2M</td><td class="right pos">+5.1%</td></tr>
+            <tr><td>EBITDA Margin</td><td class="right">39.6%</td><td class="right muted">40.8%</td><td class="right neg">-120 bps</td></tr>
+            <tr><td>Capital Expenditures</td><td class="right">$55.0M</td><td class="right muted">$46.9M</td><td class="right pos">+17.3%</td></tr>
+            <tr><td>EPS (excl. one-time)</td><td class="right">$812</td><td class="right muted">$940</td><td class="right neg">-13.6%</td></tr>
+            <tr><td>Shares Outstanding</td><td class="right">15,732</td><td class="right muted">16,674</td><td class="right neg">-5.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Full Year 2024</div>
+        <table>
+          <thead><tr><th>Metric</th><th class="right">FY 2024</th><th class="right">FY 2023</th><th class="right">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Revenue</td><td class="right">$134.3M</td><td class="right muted">$116.5M</td><td class="right pos">+15.3%</td></tr>
+            <tr><td>EBITDA from Operations</td><td class="right">$55.4M</td><td class="right muted">$45.6M</td><td class="right pos">+21.5%</td></tr>
+            <tr><td>EBITDA Margin</td><td class="right">41.3%</td><td class="right muted">39.1%</td><td class="right pos">+220 bps</td></tr>
+            <tr><td>EPS (Operations)</td><td class="right">$941</td><td class="right muted">$802</td><td class="right pos">+17.3%</td></tr>
+            <tr><td>Capital Expenditures</td><td class="right">$63.3M</td><td class="right muted">$37.4M</td><td class="right pos">+69.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Revenue Mix (2024)</div>
+        <div class="rev-bar">
+          <div class="non-reg">Non-Regulated 56%</div>
+          <div class="reg">Regulated 44%</div>
+        </div>
+        <div class="rev-cards">
+          <div class="rev-card">
+            <div class="lbl">Non-Regulated Revenue</div>
+            <div class="val">$75.2M</div>
+            <div class="note">Broadband, data circuits, video, equipment</div>
+          </div>
+          <div class="rev-card">
+            <div class="lbl">Regulated Revenue</div>
+            <div class="val">$59.1M</div>
+            <div class="note">E-ACAM, USF, interstate/intrastate access</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Balance Sheet (June 30, 2025)</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">$15.4M</div><div class="lbl">Cash &amp; Deposits</div></div>
+          <div class="stat-box"><div class="val">$81.9M</div><div class="lbl">Total Debt</div></div>
+          <div class="stat-box"><div class="val">$66.5M</div><div class="lbl">Net Debt</div></div>
+          <div class="stat-box"><div class="val">1.4x EBITDA</div><div class="lbl">Leverage Ratio</div></div>
+        </div>
+        <div class="bs-box">
+          <strong>Credit Facility: $100M CoBank Revolver (expires Oct 2029)</strong><br>
+          <span style="color:#6b7280;">$53.8M drawn | SOFR + 2.0% | Avg rate: 6.27%</span>
+        </div>
+      </div>
+
+    </div><!-- /financials -->
+
+    <!-- ===== VALUATION ===== -->
+    <div id="tab-valuation" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">Enterprise Value Calculation</div>
+        <div class="box-gray">
+          <table>
+            <tbody>
+              <tr><td>Shares Outstanding</td><td class="right">15,732</td><td class="right muted" style="font-size:11px;">Q2 2025 Report</td></tr>
+              <tr><td>Share Price (H1 2025 avg)</td><td class="right">$13,832</td><td class="right muted" style="font-size:11px;">441 shares @ $6.1M</td></tr>
+              <tr><td>Market Capitalization</td><td class="right">$217.6M</td><td class="right muted" style="font-size:11px;">Calculated</td></tr>
+              <tr><td>Plus: Net Debt</td><td class="right">$66.5M</td><td class="right muted" style="font-size:11px;">Sidoti Presentation</td></tr>
+              <tr class="highlight-blue"><td><strong>Enterprise Value</strong></td><td class="right"><strong>$284.1M</strong></td><td class="right muted" style="font-size:11px;">Market Cap + Net Debt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Valuation Multiples</div>
+        <div class="val-grid">
+          <div class="val-card vc-1"><div class="big">5.3x</div><div class="small">EV / EBITDA</div></div>
+          <div class="val-card vc-2"><div class="big">2.1x</div><div class="small">EV / Revenue</div></div>
+          <div class="val-card vc-3"><div class="big">~17x</div><div class="small">P / E Ratio</div></div>
+          <div class="val-card vc-4"><div class="big">$3,415</div><div class="small">EV / RGU</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Sensitivity Analysis</div>
+        <table>
+          <thead><tr><th>Share Price</th><th class="right">Market Cap</th><th class="right">EV</th><th class="right">EV/EBITDA</th></tr></thead>
+          <tbody>
+            <tr><td>$12,000</td><td class="right">$188.8M</td><td class="right">$255.3M</td><td class="right">4.7x</td></tr>
+            <tr><td>$13,000</td><td class="right">$204.5M</td><td class="right">$271.0M</td><td class="right">5.0x</td></tr>
+            <tr class="highlight"><td>$13,832 (Base)</td><td class="right">$217.6M</td><td class="right">$284.1M</td><td class="right">5.3x</td></tr>
+            <tr><td>$15,000</td><td class="right">$236.0M</td><td class="right">$302.5M</td><td class="right">5.6x</td></tr>
+            <tr><td>$16,000</td><td class="right">$251.7M</td><td class="right">$318.2M</td><td class="right">5.9x</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Forward Valuation (2029 Target EBITDA)</div>
+        <div class="fwd-val">
+          <div class="left">
+            <div class="sub">Current EV / 2029 Target EBITDA</div>
+            <div class="calc">$284M ÷ $80M = 3.6x</div>
+          </div>
+          <div class="right">
+            <div class="sub">EBITDA Growth</div>
+            <div class="val">$55M → $80M</div>
+            <div class="note">+45% by 2029</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /valuation -->
+
+    <!-- ===== SUBSCRIBERS ===== -->
+    <div id="tab-subscribers" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">Revenue Generating Units (RGUs)</div>
+        <table>
+          <thead><tr><th>Metric</th><th class="right">Jun 30, 2025</th><th class="right">Dec 31, 2024</th><th class="right">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Broadband Lines</td><td class="right">49,867</td><td class="right muted">49,497</td><td class="right pos">+0.7%</td></tr>
+            <tr><td>Voice Lines – ILEC</td><td class="right">16,923</td><td class="right muted">15,871</td><td class="right pos">+6.6%</td></tr>
+            <tr><td>Voice Lines – Out of Franchise</td><td class="right">5,665</td><td class="right muted">6,113</td><td class="right neg">-7.3%</td></tr>
+            <tr><td>Total Voice Lines</td><td class="right">22,588</td><td class="right muted">21,984</td><td class="right pos">+2.7%</td></tr>
+            <tr><td>Video Subscribers</td><td class="right">3,287</td><td class="right muted">3,467</td><td class="right neg">-5.2%</td></tr>
+            <tr><td>Fixed Wireless</td><td class="right">7,457</td><td class="right muted">7,349</td><td class="right pos">+1.5%</td></tr>
+            <tr class="highlight-blue"><td><strong>Total RGUs</strong></td><td class="right"><strong>83,199</strong></td><td class="right muted">82,297</td><td class="right pos">+1.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Implied ARPU Analysis</div>
+        <div class="two-col">
+          <div class="box-blue">
+            <div style="font-size:12px;color:#4b5563;">Blended Monthly ARPU (All RGUs)</div>
+            <div style="font-size:30px;font-weight:bold;color:#1d4ed8;">$136</div>
+            <div style="font-size:11px;color:#6b7280;">TTM Revenue ÷ 12 ÷ 83,199 RGUs</div>
+          </div>
+          <div class="box-blue">
+            <div style="font-size:12px;color:#4b5563;">Non-Reg Revenue per Broadband Line</div>
+            <div style="font-size:30px;font-weight:bold;color:#1d4ed8;">$126</div>
+            <div style="font-size:11px;color:#6b7280;">$75.2M ÷ 12 ÷ 49,867 lines</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /subscribers -->
+
+    <!-- ===== CAPEX & GRANTS ===== -->
+    <div id="tab-capex" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">Network Build Program (2025–2028)</div>
+        <div class="net-grid">
+          <div class="net-box nb-dark"><div class="big">$430M</div><div class="small">Gross Investment</div></div>
+          <div class="net-box nb-green"><div class="big">($170M)</div><div class="small">Government Grants</div></div>
+          <div class="net-box nb-blue"><div class="big">$260M</div><div class="small">Net CapEx</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">E-ACAM Program</div>
+        <div class="eacam-box">
+          <div class="eacam-head">
+            <div>
+              <strong style="color:#166534;">Enhanced Alternative Connect America Cost Model</strong><br>
+              <span style="font-size:12px;color:#4b5563;">Effective January 1, 2024</span>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:22px;font-weight:bold;color:#15803d;">$37.2M/year</div>
+              <div style="font-size:12px;color:#4b5563;">Through 2038</div>
+            </div>
+          </div>
+          <div class="eacam-body">
+            <div>
+              <div style="color:#6b7280;font-size:12px;">Buildout Requirement</div>
+              <div style="font-weight:600;">~20,000 locations at 100/20 Mbps</div>
+            </div>
+            <div>
+              <div style="color:#6b7280;font-size:12px;">Completion Deadline</div>
+              <div style="font-weight:600;">50% by Dec 2026 | 100% by Dec 2028</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">USDA ReConnect Grants</div>
+        <div class="box-blue" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong>ReConnect III &amp; IV Awards</strong>
+            <span style="font-size:18px;font-weight:bold;color:#1d4ed8;">$157.5M</span>
+          </div>
+          <table>
+            <thead style="background:#dbeafe;">
+              <tr><th>State</th><th>Program</th><th class="right">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kansas</td><td>ReConnect III</td><td class="right"><span class="badge-green">Construction Underway</span></td></tr>
+              <tr><td>New Mexico</td><td>ReConnect III</td><td class="right"><span class="badge-green">Construction Underway</span></td></tr>
+              <tr><td>New Mexico</td><td>ReConnect IV</td><td class="right"><span class="badge-yellow">Environmental Cleared</span></td></tr>
+              <tr><td>California</td><td>ReConnect IV</td><td class="right"><span class="badge-yellow">Environmental Cleared</span></td></tr>
+              <tr><td>California</td><td>ReConnect IV</td><td class="right"><span class="badge-yellow">Environmental Cleared</span></td></tr>
+            </tbody>
+          </table>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid #93c5fd;font-size:13px;">
+            <div><div style="color:#6b7280;">Total Project Cost</div><div style="font-weight:600;">$171.2M</div></div>
+            <div><div style="color:#6b7280;">LICT Required Contribution</div><div style="font-weight:600;">$13.7M</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Other Grant Programs</div>
+        <div class="box-gray">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>Iowa NOFA 6 Grant</strong><br>
+              <span style="font-size:12px;color:#6b7280;">Broadband buildout project</span>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:bold;color:#15803d;">$7.2M</div>
+              <span class="badge-green">Completed Q1 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Recent &amp; Pending Acquisitions</div>
+        <div class="acq-row">
+          <div>
+            <strong>Manti Telephone Company (MTC)</strong><br>
+            <span style="font-size:12px;color:#6b7280;">Utah RLEC | Stock purchase</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:bold;">$8.3M</div>
+            <span class="badge-green">Closed Jan 1, 2025</span>
+          </div>
+        </div>
+        <div class="acq-row">
+          <div>
+            <strong>Gunnison Telephone Company</strong><br>
+            <span style="font-size:12px;color:#6b7280;">Utah | ~1,576 households in Sanpete County</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:bold;">TBD</div>
+            <span class="badge-yellow">Expected Dec 2025</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /capex -->
+
+    <!-- ===== PEERS ===== -->
+    <div id="tab-peers" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">EV/EBITDA Comparison</div>
+        <table>
+          <thead><tr><th>Company</th><th class="right">EV/EBITDA</th><th class="right">EV/Sub</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><strong>LICT</strong></td><td class="right"><strong>5.3x</strong></td><td class="right"><strong>$3,415</strong></td><td>Rural RLEC focus</td></tr>
+            <tr><td>Nuvera (NUVR)</td><td class="right">~7.5x</td><td class="right">~$3,800</td><td class="muted">Minnesota rural</td></tr>
+            <tr><td>Shentel (SHEN)</td><td class="right">~7–8x</td><td class="right">~$4,500</td><td class="muted">Glo Fiber expansion</td></tr>
+            <tr><td>Frontier (FYBR)</td><td class="right">~6.5x</td><td class="right">~$3,200</td><td class="muted">National fiber</td></tr>
+            <tr><td>Charter (CHTR)</td><td class="right">~7.5x</td><td class="right">~$3,100</td><td class="muted">Large-cap cable</td></tr>
+            <tr><td>Comcast (CMCSA)</td><td class="right">~7x</td><td class="right">~$2,800</td><td class="muted">Diversified media</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;font-size:13px;color:#4b5563;"><strong>Observation:</strong> LICT trades at a 25–30% discount to rural telecom peers on EV/EBITDA basis</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">ARPU Comparison</div>
+        <div class="arpu-grid">
+          <div class="arpu-item highlight"><div class="arpu-val">$126</div><div class="arpu-label">LICT</div></div>
+          <div class="arpu-item"><div class="arpu-val">$84</div><div class="arpu-label">Shentel</div></div>
+          <div class="arpu-item"><div class="arpu-val">$65</div><div class="arpu-label">Frontier</div></div>
+          <div class="arpu-item"><div class="arpu-val">$85–90</div><div class="arpu-label">Comcast</div></div>
+          <div class="arpu-item"><div class="arpu-val">$75–80</div><div class="arpu-label">Charter</div></div>
+          <div class="arpu-item"><div class="arpu-val">$75</div><div class="arpu-label">Cable One</div></div>
+        </div>
+        <p style="font-size:11px;color:#6b7280;margin-top:8px;">* LICT's higher ARPU reflects bundled services, commercial accounts, and rural pricing power</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">EBITDA Margin Comparison</div>
+        <div class="bar-row"><span class="bar-label">LICT</span><div class="bar-track"><div class="bar-fill-blue" style="width:80%;"><span>40%</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Charter</span><div class="bar-track"><div class="bar-fill-gray" style="width:82%;"><span>41%</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Comcast</span><div class="bar-track"><div class="bar-fill-gray" style="width:82%;"><span>41%</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">Shentel</span><div class="bar-track"><div class="bar-fill-gray" style="width:54%;"><span>27%</span></div></div></div>
+        <div class="bar-row"><span class="bar-label">TDS Telecom</span><div class="bar-track"><div class="bar-fill-gray" style="width:58%;"><span>29%</span></div></div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Discount Factors</div>
+        <div class="disc-grid">
+          <div class="disc-red">
+            <div class="title">Why Discount Exists</div>
+            <ul>
+              <li>• OTC Pink listing (limited liquidity)</li>
+              <li>• Small float (~15,700 shares)</li>
+              <li>• No analyst coverage</li>
+              <li>• Geographic/regulatory concentration</li>
+              <li>• Near-term FCF negative (investment phase)</li>
+            </ul>
+          </div>
+          <div class="disc-grn">
+            <div class="title">Why Discount May Narrow</div>
+            <ul>
+              <li>• Now disclosing subscriber metrics</li>
+              <li>• Clear EBITDA growth path ($55M → $80M)</li>
+              <li>• 15-year USF revenue visibility</li>
+              <li>• $170M grant funding reduces risk</li>
+              <li>• Tax reform cash savings (~$25M)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /peers -->
+
+    <!-- ===== THESIS ===== -->
+    <div id="tab-thesis" class="tab-section">
+
+      <div class="section">
+        <div class="section-title">Investment Thesis Summary</div>
+        <div class="box-blue">
+          <p style="color:#374151;line-height:1.6;">
+            LICT represents a compelling value opportunity in rural broadband at a 25–30% discount to peers.
+            The company is executing a $430M network buildout (60% grant-funded) with clear visibility to
+            EBITDA growth from $55M to $80M by 2029. Long-term USF revenue ($37.2M/year through 2038) and
+            tax reform benefits (~$25M savings) provide downside protection during the investment phase.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Bull Case</div>
+        <ul class="checklist">
+          <li><span class="check-pos">✓</span><span>Subscriber disclosure addresses key transparency gap</span></li>
+          <li><span class="check-pos">✓</span><span>EV/EBITDA of 5.3x is 25–30% discount to peers (7–8x)</span></li>
+          <li><span class="check-pos">✓</span><span>15-year revenue visibility via E-ACAM ($37.2M/year)</span></li>
+          <li><span class="check-pos">✓</span><span>$170M grant funding reduces equity risk on $430M buildout</span></li>
+          <li><span class="check-pos">✓</span><span>Management targets EBITDA growth from $55M to $80M by 2029</span></li>
+          <li><span class="check-pos">✓</span><span>Tax reform provides ~$25M cumulative cash tax savings</span></li>
+          <li><span class="check-pos">✓</span><span>Active share buyback reducing float (4,159 shares since 2019)</span></li>
+          <li><span class="check-pos">✓</span><span>EBITDA margins (~40%) competitive with major cable operators</span></li>
+          <li><span class="check-pos">✓</span><span>Supreme Court ruling removes USF constitutional overhang</span></li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Bear Case</div>
+        <ul class="checklist">
+          <li><span class="check-neg">✗</span><span>OTC Pink listing limits institutional ownership</span></li>
+          <li><span class="check-neg">✗</span><span>Small float (~15,700 shares) creates liquidity risk</span></li>
+          <li><span class="check-neg">✗</span><span>Near-term FCF negative during investment phase (through 2028)</span></li>
+          <li><span class="check-neg">✗</span><span>Leverage increasing to ~2.0x peak before declining</span></li>
+          <li><span class="check-neg">✗</span><span>Regulatory concentration (44% regulated revenue)</span></li>
+          <li><span class="check-neg">✗</span><span>Fixed wireless/Starlink competition in rural markets</span></li>
+          <li><span class="check-neg">✗</span><span>No analyst coverage creates information asymmetry</span></li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Catalysts to Watch</div>
+        <div class="catalyst-grid">
+          <div class="catalyst-item"><div><div class="ev">E-ACAM True-Up</div><div class="desc">FCC determination</div></div><span class="date">Dec 2025</span></div>
+          <div class="catalyst-item"><div><div class="ev">Gunnison Acquisition</div><div class="desc">Utah expansion</div></div><span class="date">Dec 2025</span></div>
+          <div class="catalyst-item"><div><div class="ev">BEAD Awards</div><div class="desc">Additional funding</div></div><span class="date">2025–2026</span></div>
+          <div class="catalyst-item"><div><div class="ev">50% E-ACAM Buildout</div><div class="desc">Milestone</div></div><span class="date">Dec 2026</span></div>
+          <div class="catalyst-item"><div><div class="ev">100% E-ACAM Buildout</div><div class="desc">Completion</div></div><span class="date">Dec 2028</span></div>
+          <div class="catalyst-item"><div><div class="ev">FCF Inflection</div><div class="desc">CapEx declines</div></div><span class="date">2029+</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Management Guidance (2029+)</div>
+        <table>
+          <thead><tr><th>Metric</th><th class="right">Current</th><th class="right">2029+ Target</th></tr></thead>
+          <tbody>
+            <tr><td>EBITDA from Operations</td><td class="right">~$55M</td><td class="right" style="color:#15803d;font-weight:600;">~$80M</td></tr>
+            <tr><td>Capital Expenditures</td><td class="right">~$55M/year</td><td class="right" style="color:#15803d;font-weight:600;">Decreases significantly</td></tr>
+            <tr><td>Free Cash Flow</td><td class="right">Negative</td><td class="right" style="color:#15803d;font-weight:600;">Positive, ramping</td></tr>
+            <tr><td>Leverage Ratio</td><td class="right">1.4x</td><td class="right" style="color:#15803d;font-weight:600;">~2.0x peak → declining</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /thesis -->
+
+  </div><!-- /content -->
+
+  <p class="footer">Source: LICT Q2 2025 Report &amp; Sidoti Fall 2025 Investor Presentation (September 17, 2025)</p>
+
+</div><!-- /wrapper -->
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.tab-section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('.tab-nav a').forEach(function(a){ a.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
